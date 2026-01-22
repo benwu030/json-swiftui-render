@@ -1,0 +1,17 @@
+{
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot run ./src/main.ts"
+  },
+  "dependencies": {
+    "@fastify/autoload": "^6.3.1",
+    "@fastify/env": "^5.0.3",
+    "@fastify/type-provider-typebox": "^6.1.0",
+    "@json-render/core": "^0.3.0",
+    "fastify": "^5.7.1",
+    "fastify-plugin": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.10"
+  }
+}
