@@ -19,22 +19,20 @@ const logger = isProd
             }
         }
     };
-
 const fastify = Fastify({
     logger,
 })
-
+fastify.log.info(`Starting server in ${isProd ? 'production' : 'development'} mode`);
 // Add schema validator and serializer
 fastify.setValidatorCompiler(validatorCompiler);
 fastify.setSerializerCompiler(serializerCompiler);
 
 fastify.register(fastifyAutoload, {
-    dir: path.join(import.meta.dirname, 'plugins/external'),
+    dir: path.join(process.cwd(), 'plugins/external'),
 
 })
 fastify.register(fastifyAutoload, {
-    dir: path.join(import.meta.dirname, 'plugins/app'),
-
+    dir: path.join(process.cwd(), 'plugins/app'),
 })
 // This loads all plugins defined in routes
 // define your routes in one of these
@@ -49,5 +47,5 @@ fastify.listen({ port: 3000 }, function (err, address) {
         fastify.log.error(err)
         process.exit(1)
     }
-    // Server is now listening on ${address}
+    fastify.log.info(`Server is now listening on ${address} environment variables: ${JSON.stringify(process.env)}, current directory: ${process.cwd()}`);
 })
