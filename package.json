@@ -1,7 +1,8 @@
 {
   "type": "module",
   "scripts": {
-    "dev": "bun --hot run ./src/main.ts"
+    "dev": "bun --hot run ./src/main.ts",
+    "start": "bun run ./src/main.ts"
   },
   "dependencies": {
     "@ai-sdk/xai": "^3.0.34",
