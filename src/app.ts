@@ -5,9 +5,10 @@ import { fastifyAutoload } from '@fastify/autoload'
 import Fastify from 'fastify'
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import path from 'node:path'
-
-const fastify = Fastify({
-    logger: {
+const isProd = process.env.NODE_ENV === 'production' || process.env.VERCEL;
+const logger = isProd
+    ? true
+    : {
         transport: {
             target: 'pino-pretty',
             options: {
@@ -17,8 +18,12 @@ const fastify = Fastify({
                 singleLine: false,
             }
         }
-    }
+    };
+
+const fastify = Fastify({
+    logger,
 })
+
 // Add schema validator and serializer
 fastify.setValidatorCompiler(validatorCompiler);
 fastify.setSerializerCompiler(serializerCompiler);
