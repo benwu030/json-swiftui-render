@@ -27,16 +27,16 @@ fastify.setValidatorCompiler(validatorCompiler);
 fastify.setSerializerCompiler(serializerCompiler);
 
 fastify.register(fastifyAutoload, {
-    dir: path.join(import.meta.dirname, 'plugins/external'),
+    dir: path.join(process.cwd(), 'src/plugins/external'),
 
 })
 fastify.register(fastifyAutoload, {
-    dir: path.join(import.meta.dirname, 'plugins/app'),
+    dir: path.join(process.cwd(), 'src/plugins/app'),
 })
 // This loads all plugins defined in routes
 // define your routes in one of these
 fastify.register(fastifyAutoload, {
-    dir: path.join(import.meta.dirname, 'routes'),
+    dir: path.join(process.cwd(), 'src/routes'),
     autoHooks: true,
     cascadeHooks: true,
 })
@@ -46,5 +46,5 @@ fastify.listen({ port: 3000 }, function (err, address) {
         fastify.log.error(err)
         process.exit(1)
     }
-    fastify.log.info(`Server is now listening on ${address}  current directory: ${import.meta.dirname}`);
+    fastify.log.info(`Server is now listening on ${address}  current directory: ${process.cwd()}`);
 })
