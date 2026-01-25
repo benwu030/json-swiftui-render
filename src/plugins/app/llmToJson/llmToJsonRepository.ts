@@ -1,5 +1,5 @@
-import { FastifyInstance } from "fastify";
+// import { FastifyInstance } from "fastify";
 
-const createRepository = (fastify: FastifyInstance) => {
-    const controller = fastify.llmToJsonController
-}
+// // const createRepository = (fastify: FastifyInstance) => {
+// //     const controller = fastify.llmToJsonController
+// // }

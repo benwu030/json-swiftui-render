@@ -22,17 +22,18 @@ const logger = isProd
 const fastify = Fastify({
     logger,
 })
+fastify.log.info(`environment variables: ${JSON.stringify(process.env)}, current directory: ${process.cwd()}`);
 fastify.log.info(`Starting server in ${isProd ? 'production' : 'development'} mode`);
 // Add schema validator and serializer
 fastify.setValidatorCompiler(validatorCompiler);
 fastify.setSerializerCompiler(serializerCompiler);
 
 fastify.register(fastifyAutoload, {
-    dir: path.join(process.cwd(), 'plugins/external'),
+    dir: path.join(__dirname, 'plugins/external'),
 
 })
 fastify.register(fastifyAutoload, {
-    dir: path.join(process.cwd(), 'plugins/app'),
+    dir: path.join(__dirname, 'plugins/app'),
 })
 // This loads all plugins defined in routes
 // define your routes in one of these
