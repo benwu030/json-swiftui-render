@@ -1,21 +1,37 @@
-import { FastifyPluginAsyncTypebox, Type } from "@fastify/type-provider-typebox";
-import fastify from "fastify";
+import { UserInputSchema } from "../../../schemas/userInputSchema.js";
+import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 
 
-const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
-    fastify.get(
-        '/',
+const plugin: FastifyPluginAsyncZod = async (fastify) => {
+    fastify.post(
+        '/stream',
         {
             schema: {
-                response: {
-                    200: Type.Object({
-                        message: Type.String()
-                    })
-                }
+                body: UserInputSchema,
             }
         },
-        async function () {
-            return { message: 'Welcome to the official fastify demo!' }
+        async (request, reply) => {
+            const userInput = request.body;
+            const stream = await fastify.llmToJsonController.streamJsonToSwiftUI(userInput);
+            reply.headers({
+                'Content-Type': 'application/jsonstream',
+                'Cache-Control': 'no-cache',
+                'Connection': 'keep-alive',
+            });
+            return reply.send(stream);
+        }
+    )
+    fastify.post(
+        '/generate',
+        {
+            schema: {
+                body: UserInputSchema,
+            }
+        },
+        async (request, reply) => {
+            const userInput = request.body;
+            const result = await fastify.llmToJsonController.generateJsonToSwiftUI(userInput);
+            return reply.send(result);
         }
     )
 }

@@ -3,18 +3,32 @@
 // ESM
 import { fastifyAutoload } from '@fastify/autoload'
 import Fastify from 'fastify'
+import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import path from 'node:path'
 
 const fastify = Fastify({
-    logger: true
+    logger: {
+        transport: {
+            target: 'pino-pretty',
+            options: {
+                colorize: true,
+                translateTime: 'SYS:standard',
+                ignore: 'pid,hostname',
+                singleLine: false,
+            }
+        }
+    }
 })
+// Add schema validator and serializer
+fastify.setValidatorCompiler(validatorCompiler);
+fastify.setSerializerCompiler(serializerCompiler);
 
-fastify.register(fastifyAutoload, {
-    dir: path.join(import.meta.dirname, 'plugins/app'),
-
-})
 fastify.register(fastifyAutoload, {
     dir: path.join(import.meta.dirname, 'plugins/external'),
+
+})
+fastify.register(fastifyAutoload, {
+    dir: path.join(import.meta.dirname, 'plugins/app'),
 
 })
 // This loads all plugins defined in routes
