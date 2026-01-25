@@ -5,7 +5,7 @@ import { fastifyAutoload } from '@fastify/autoload'
 import Fastify from 'fastify'
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import path from 'node:path'
-const isProd = process.env.NODE_ENV === 'production' || process.env.VERCEL;
+const isProd = process.env.VERCEL_ENV === 'production';
 const logger = isProd
     ? true
     : {
@@ -22,8 +22,6 @@ const logger = isProd
 const fastify = Fastify({
     logger,
 })
-fastify.log.info(`environment variables: ${JSON.stringify(process.env)}, current directory: ${process.cwd()}`);
-fastify.log.info(`Starting server in ${isProd ? 'production' : 'development'} mode`);
 // Add schema validator and serializer
 fastify.setValidatorCompiler(validatorCompiler);
 fastify.setSerializerCompiler(serializerCompiler);
@@ -48,5 +46,5 @@ fastify.listen({ port: 3000 }, function (err, address) {
         fastify.log.error(err)
         process.exit(1)
     }
-    fastify.log.info(`Server is now listening on ${address} environment variables: ${JSON.stringify(process.env)}, current directory: ${process.cwd()}`);
+    fastify.log.info(`Server is now listening on ${address}  current directory: ${process.cwd()}`);
 })
